@@ -1,0 +1,33 @@
+[package]
+name = "mpvi-flash"
+version = "1.0.0"
+edition = "2024"
+description = "MPVI USB flasher: Rust binary and Electron/TypeScript GUI"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/OpenAutoProject/mpvi-flash"
+publish = false
+
+[lib]
+name = "mpvi_flash"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mpvi-flash"
+path = "src/bin/mpvi.rs"
+
+[dependencies]
+serde_json = "1"
+
+# Windows talks to the chip through FTDI's own driver; everywhere else libusb
+# claims the interface. Neither is built for the other platform.
+[target.'cfg(windows)'.dependencies]
+libloading = "0.8"
+
+[target.'cfg(not(windows))'.dependencies]
+# Vendored: libusb's source is compiled into the binary, so a downloaded zip
+# needs no system copy and no Homebrew path. A machine with the system library
+# would otherwise bake an absolute path into the artifact.
+rusb = { version = "0.9", features = ["vendored"] }
+
+[profile.release]
+strip = true

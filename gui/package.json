@@ -1,0 +1,87 @@
+{
+  "name": "mpvi-flash-gui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electron front end for mpvi-flash",
+  "main": "build/main.js",
+  "homepage": "https://github.com/OpenAutoProject/mpvi-flash",
+  "author": {
+    "name": "OpenAutoProject contributors"
+  },
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "npm run build:node && npm run build:renderer",
+    "build:node": "tsc -p tsconfig.node.json",
+    "build:renderer": "tsc --noEmit -p tsconfig.renderer.json && esbuild src/renderer/app.ts --bundle --format=iife --platform=browser --target=es2022 --outfile=build/renderer/app.js --sourcemap && node scripts/copy-assets.mjs",
+    "sidecar": "node scripts/copy-sidecar.mjs",
+    "start": "npm run build && electron .",
+    "test": "tsc -p tsconfig.test.json && node --test build-test/test/service-client.test.js build-test/test/format.test.js build-test/test/view.test.js build-test/test/session.test.js",
+    "dist": "npm run build && electron-builder",
+    "dist:dir": "npm run build && electron-builder --dir",
+    "dist:linux": "npm run build && electron-builder --linux",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:win": "npm run build && electron-builder --win"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5"
+  },
+  "build": {
+    "appId": "org.openautoproject.mpvi-flash",
+    "productName": "MPVI Flash",
+    "executableName": "mpvi-flash-gui",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "build/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "."
+      }
+    ],
+    "extraFiles": [
+      {
+        "from": "../NOTICE.md",
+        "to": "NOTICE.md"
+      },
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE"
+      }
+    ],
+    "mac": {
+      "target": [
+        "zip"
+      ],
+      "category": "public.app-category.utilities",
+      "identity": null,
+      "artifactName": "mpvi-flash-gui-${version}-mac-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        "zip"
+      ],
+      "artifactName": "mpvi-flash-gui-${version}-win-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "zip"
+      ],
+      "category": "Utility",
+      "artifactName": "mpvi-flash-gui-${version}-linux-${arch}.${ext}",
+      "extraFiles": [
+        {
+          "from": "run.sh",
+          "to": "run.sh"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+name: Package
+
+# On demand: one runnable archive per OS, each carrying the Electron
+# app and a sidecar compiled on that same machine.
+on:
+  workflow_dispatch:
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 22.04 on purpose: the zip inherits this glibc floor.
+          - os: ubuntu-22.04
+            artifact: mpvi-flash-gui-linux-x64
+            dist: npm run dist
+            path: gui/dist/*.zip
+          - os: macos-latest
+            artifact: mpvi-flash-gui-macos-arm64
+            dist: npm run dist
+            path: gui/dist/*.zip
+          # Windows uploads the unpacked app: no executable bits to lose, so the
+          # download is one zip, one extract, run. The Unix archives keep their
+          # own zip because artifact uploads flatten file modes to 644.
+          - os: windows-latest
+            artifact: mpvi-flash-gui-windows-x64
+            dist: npm run dist:dir
+            path: gui/dist/win-unpacked
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: gui/package-lock.json
+
+      - name: System dependencies
+        if: matrix.os == 'ubuntu-22.04'
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libudev-dev
+
+      # Repeated from `test` on purpose: cross-workflow `needs` does not exist, so
+      # a dispatch must not be able to ship an archive from a commit that would
+      # fail the gate.
+      - run: cargo fmt --check
+
+      - run: cargo clippy --all-targets -- -D warnings
+
+      - run: cargo test
+
+      - run: cargo build --release
+
+      - run: cd gui && npm ci
+
+      - run: cd gui && npm run sidecar
+
+      - run: cd gui && npm test
+
+      - run: cd gui && ${{ matrix.dist }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.path }}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'">
+  <title>MPVI Flash</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Device</h2>
+        <span id="status" class="chip">not connected</span>
+        <button id="reconnect" class="quiet" type="button">Connect</button>
+      </div>
+      <div id="device-body" class="muted">Looking for an MPVI…</div>
+
+      <div id="banner" class="banner" hidden>
+        <span id="banner-text"></span>
+        <button id="banner-action" class="quiet" type="button" hidden></button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Firmware image</h2>
+        <button id="choose" class="quiet" type="button">Choose .bin…</button>
+      </div>
+      <div id="image-body" class="muted">No image selected.</div>
+      <ul id="warnings" class="warnings" hidden></ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Flash</h2>
+      </div>
+
+      <div id="progress" class="progress" hidden>
+        <div class="bar"><div id="progress-fill"></div></div>
+        <div class="row">
+          <span id="progress-stage" class="muted small"></span>
+          <span id="progress-percent" class="muted small"></span>
+        </div>
+      </div>
+
+      <div id="flash-banner" class="banner" hidden>
+        <span id="flash-banner-text"></span>
+      </div>
+
+      <button id="flash" type="button" class="danger" disabled>Flash firmware</button>
+      <p class="hint">Flashing erases the device. Do not unplug the cable until it finishes.</p>
+    </section>
+  </main>
+
+  <footer class="theme-bar">
+    <div class="segmented" role="group" aria-label="Theme">
+      <button type="button" data-theme-source="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-source="dark" aria-pressed="false">Dark</button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

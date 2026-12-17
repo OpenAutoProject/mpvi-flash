@@ -1,0 +1,24 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "rootDir": ".",
+    "outDir": "build-test",
+    "sourceMap": true
+  },
+  "include": [
+    "src/main.ts",
+    "src/preload.ts",
+    "src/service-client.ts",
+    "src/protocol.d.ts",
+    "src/renderer/format.ts",
+    "src/renderer/types.ts",
+    "src/renderer/view.ts",
+    "src/renderer/session.ts",
+    "test/**/*.ts"
+  ],
+  "exclude": ["src/renderer/app.ts"]
+}

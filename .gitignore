@@ -1,0 +1,20 @@
+# Rust build output
+/target/
+
+# Node / Electron
+node_modules/
+/gui/build/
+/gui/build-test/
+/gui/dist/
+# the sidecar copied into the zip (a build artifact, never committed)
+/gui/resources/mpvi-flash
+
+# Firmware images never enter git (see NOTICE.md)
+*.bin
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

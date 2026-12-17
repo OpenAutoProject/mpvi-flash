@@ -1,0 +1,7 @@
+# HP Tuners MPVI: let the logged-in desktop user open the interface.
+# Numbered 60 on purpose: 73-seat-late.rules only queues the uaccess builtin
+# when the tag already exists, and rules run in filename order.
+# Installed by the GUI's "Install USB permissions" button (pkexec), or manually:
+#   sudo install -m 0644 60-mpvi-flash.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=usb
+SUBSYSTEM=="usb", ATTR{idVendor}=="0403", ATTR{idProduct}=="d018", TAG+="uaccess"

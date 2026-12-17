@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "es2022",
+    "moduleResolution": "node",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "rootDir": "src/renderer",
+    "noEmit": true,
+    "sourceMap": true
+  },
+  "include": [
+    "src/renderer/app.ts",
+    "src/renderer/session.ts",
+    "src/renderer/view.ts",
+    "src/renderer/format.ts",
+    "src/renderer/types.ts",
+    "src/protocol.d.ts"
+  ]
+}

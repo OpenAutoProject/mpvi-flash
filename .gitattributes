@@ -1,0 +1,9 @@
+# Keep every checkout LF, so `cargo fmt --check` and the renderer's files behave
+# the same on the Windows runner as on Linux.
+* text=auto eol=lf
+
+# Windows-only binaries, if one ever lands in the tree.
+*.exe binary
+*.dll binary
+*.dylib binary
+*.so binary
